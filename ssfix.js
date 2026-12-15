@@ -90,6 +90,7 @@ function header(){
  }else{var bx=document.createElement("div");bx.className="shd-host shd-own";bx.appendChild(d);old.parentNode.insertBefore(bx,old)}
  /* o antigo fica escondido (os botões de apresentação continuam funcionando) */
  var marks=old.querySelectorAll("[data-ssloc]");for(var i=0;i<marks.length;i++)marks[i].remove();
+ var lb=old.querySelectorAll(LBL);for(i=0;i<lb.length;i++)lb[i].textContent="";
  old.style.setProperty("display","none","important");old.setAttribute("aria-hidden","true");
  var hx=d.querySelector(".shd-hx");hx.addEventListener("click",function(){var o=d.classList.toggle("open");hx.setAttribute("aria-expanded",o?"true":"false")});
  [].forEach.call(d.querySelectorAll(".shd-pb"),function(b){b.addEventListener("click",function(){present(r,b.getAttribute("data-m"))})});
