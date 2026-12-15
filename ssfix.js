@@ -9,6 +9,9 @@
 var me=document.currentScript,SRC=me&&me.src,LOC=(me&&me.getAttribute("data-l"))||"br";
 var SSLOC="https://cdn.jsdelivr.net/gh/mauricioalm-iqe/pedia-assets@dd0b79b/ssloc.js";
 var LOGO="https://sustainable.show/logo-sustentavel-show.png",EIXO="https://sustainable.show/eixos/";
+/* logos de eixo que não estão (ou estão desatualizadas) em sustainable.show */
+var EIMG={"turismo":"https://cdn.jsdelivr.net/gh/mauricioalm-iqe/pedia-assets@91a84fc/eixos/turismo.svg"};
+function eimg(s){return EIMG[s]||EIXO+s+".webp"}
 var LINKS={
  "6298815a-da69-4adb-b68d-a37adde48c3a":"5218bf6b-17f9-4fb2-bb39-a977f050268c",
  "e712a276-2a02-4ecb-8a04-2e6d93b6b4a6":"e712a276-2c6a-4397-a325-1974890b94b3",
@@ -28,8 +31,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function fixUrl(u){if(!u)return null;
  if(/sustentavel\.show\/img\/favicon/i.test(u)||/pedia_assets\/sustentavel-show\/simbolo/i.test(u))return LOGO;
  var m=u.match(/sustentavel\.show\/fotos\/tema-([^-.\/]+(?:-[^-.\/]+)?)-[0-9a-f]{20,}/i)||u.match(/pedia_assets\/sustentavel-show\/eixos\/([a-z0-9-]+)\.png/i);
- if(m)return EIXO+eslug(m[1])+".webp";return null}
-function fixImgs(){var im=document.querySelectorAll('img[src*="sustentavel.show/"],img[src*="pedia_assets/sustentavel-show"]');
+ if(m)return eimg(eslug(m[1]));
+ m=u.match(/sustainable\.show\/eixos\/([a-z0-9-]+)\.webp/i);if(m&&EIMG[m[1]])return EIMG[m[1]];return null}
+function fixImgs(){var im=document.querySelectorAll('img[src*="sustentavel.show/"],img[src*="pedia_assets/sustentavel-show"],img[src*="sustainable.show/eixos/"]');
  for(var i=0;i<im.length;i++){var n=fixUrl(im[i].getAttribute("src"));if(n&&im[i].getAttribute("src")!==n){im[i].removeAttribute("data-alt");im[i].src=n}}
  var ic=document.querySelectorAll('link[rel~="icon"][href*="sustentavel.show/"]');for(i=0;i<ic.length;i++)ic[i].href=LOGO}
 function fixLinks(){var a=document.querySelectorAll("a[href*='/article/']");
@@ -47,7 +51,7 @@ function readOld(h){
  var ex=h.querySelector('a[href*="themes="]');if(ex){r.eixo=eslug(decodeURIComponent(ex.getAttribute("href").split("themes=")[1].split(/[&,]/)[0]))}
  var ax=h.querySelector(".ssb-ax");if(ax&&!r.eixo)r.eixo=eslug(ax.textContent);
  var nm=h.querySelector(".ssh-nm b");if(nm&&!r.eixo)r.eixo=eslug(nm.textContent);
- var ft=h.querySelector('img[src*="/fotos/tema-"]');if(ft&&!r.eixo){var f=fixUrl(ft.getAttribute("src"));if(f)r.eixo=f.split("/eixos/")[1].replace(".webp","")}
+ var ft=h.querySelector('img[src*="/fotos/tema-"]');if(ft&&!r.eixo){var f=fixUrl(ft.getAttribute("src"));if(f)r.eixo=f.split("/eixos/")[1].replace(".webp","").replace(".svg","")}
  var cur=null,list=h.querySelectorAll(LBL+","+ITM),hasLbl=!!h.querySelector(LBL);
  for(var i=0;i<list.length;i++){var e=list[i];
   if(e.matches(LBL)){var l=slug(e.textContent);cur=/^tema|^eixo/.test(l)?"tema":/^ambiente/.test(l)?"amb":/^publico/.test(l)?"pub":null;continue}
@@ -67,7 +71,7 @@ function build(r,canPresent){
  var ics=r.amb.concat(r.pub).slice(0,3).map(function(x){return "<b>"+esc(x.i)+"</b>"}).join("");
  var ap=canPresent?'<div class="shd-tg shd-ap" role="group" aria-label="Apresentar"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Apresentar</em><button type="button" class="shd-pb" data-m="t" title="Apresentar no modo Telão" aria-label="Apresentar no modo Telão">Telão</button><i class="shd-s2" aria-hidden="true"></i><button type="button" class="shd-pb shd-mc" data-m="m" title="Apresentar no modo Masterclass, para transmissão ao vivo" aria-label="Apresentar no modo Masterclass">Masterclass</button></div>':"";
  var d=document.createElement("div");d.className="shd";d.setAttribute("data-ssfix","hdr");d.setAttribute("aria-label","Sustentável Show · eixo "+n);
- d.innerHTML='<div class="shd-dk">'+(s?'<a class="shd-ex" href="https://sustainable.show/search?themes='+esc(s)+'" target="_blank" rel="noopener" aria-label="Eixo '+esc(n)+' no Sustentável Show"><span class="shd-bd"><img src="'+EIXO+esc(s)+'.webp" alt="" width="64" height="64"></span><span><small>eixo</small><b>'+esc(n)+'</b></span></a><i class="shd-sp" aria-hidden="true"></i>':'')+'<a class="shd-lk" href="https://sustainable.show/" target="_blank" rel="noopener" aria-label="Sustentável Show, abrir o portal">'+TREE+'<span class="shd-wm">sustainable<span>.show</span></span></a></div>'
+ d.innerHTML='<div class="shd-dk">'+(s?'<a class="shd-ex" href="https://sustainable.show/search?themes='+esc(s)+'" target="_blank" rel="noopener" aria-label="Eixo '+esc(n)+' no Sustentável Show"><span class="shd-bd"><img src="'+esc(eimg(s))+'" alt="" width="64" height="64"></span><span><small>eixo</small><b>'+esc(n)+'</b></span></a><i class="shd-sp" aria-hidden="true"></i>':'')+'<a class="shd-lk" href="https://sustainable.show/" target="_blank" rel="noopener" aria-label="Sustentável Show, abrir o portal">'+TREE+'<span class="shd-wm">sustainable<span>.show</span></span></a></div>'
  +'<button type="button" class="shd-hx" aria-expanded="false" aria-label="Mostrar ambiente, público'+(canPresent?' e modos de apresentação':'')+'"><span class="hxl">'+lab.join("<i>·</i>")+'</span><span class="hxi" aria-hidden="true">'+ics+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
  +'<nav class="shd-au" aria-label="Ambiente, público e apresentação">'+(r.amb.length?tg("Ambiente",r.amb):"")+(r.pub.length?tg("Público",r.pub):"")+ap+'</nav>';
  d.setAttribute("data-v","4");var img=d.querySelector(".shd-bd img");if(img)img.onerror=function(){var b=img.parentNode;img.remove();b.classList.add("shd-fb");b.textContent=n.split(/\s+|&/).filter(Boolean).map(function(w){return w[0]}).join("").slice(0,2).toUpperCase()};
