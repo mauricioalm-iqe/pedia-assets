@@ -98,9 +98,15 @@ function header(){
 function loc(){var sh=document.querySelector(".shd");if(!sh||sh.querySelector("[data-ssloc]"))return;
  var s=document.createElement("script");s.src=SSLOC;s.setAttribute("data-l",LOC);document.body.appendChild(s)}
 /* a Pedia força quebra de palavra em tudo: sem isto a caixa encolhe e o ".show" vaza pela borda */
-var FIX=".shd,.shd *{word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important}.shd-ex,.shd-lk,.shd-wm,.shd-ex b{flex:none}.shd-wm{display:inline-block;padding-right:.14em}@media(min-width:761px){.shd-dk{flex:none!important;max-width:none!important;width:max-content!important;min-width:max-content!important}}";
-function fixCss(){if(document.querySelector(".shd")&&!document.getElementById("ssfix-fix")){var x=document.createElement("style");x.id="ssfix-fix";x.textContent=FIX;document.head.appendChild(x)}}
-function run(){if(!document.body)return;try{header()}catch(e){}fixCss();fixImgs();fixLinks();if(document.querySelector(".shd"))loc()}
+var FIX=".shd,.shd *{word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important}.shd-ex,.shd-lk,.shd-wm,.shd-ex b{flex:none}.shd-wm{display:inline-block;padding-right:.14em}@media(min-width:761px){.shd-dk{flex:none!important;max-width:none!important;width:max-content!important;min-width:max-content!important}}@media(max-width:760px){.shd-dk{box-sizing:border-box!important;max-width:100%!important}}@media(max-width:420px){.shd-dk{gap:8px!important;padding:8px 12px 8px 8px!important}.shd-bd{width:40px!important;height:40px!important}.shd-tr{width:30px!important;height:30px!important}.shd-ex,.shd-lk{gap:8px!important}.shd-ex b{font-size:13px!important}.shd-wm{font-size:14px!important}.shd-sp{height:22px!important}}";
+function fixCss(){if(document.querySelector(".shd")&&!document.getElementById("ssfix-fix3")){var x=document.createElement("style");x.id="ssfix-fix3";x.textContent=FIX;document.head.appendChild(x)}}
+/* no celular o cabeçalho usa a largura do hero (margem de 16 px), e o nome encolhe se ainda não couber */
+function fit(){var sh=document.querySelector(".shd");if(!sh)return;
+ var host=sh.parentElement;if(host&&host.classList.contains("shd-host")&&!host.classList.contains("shd-own")){var hero=host.parentElement,cs=getComputedStyle(hero),pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0;
+  if(innerWidth<=760){host.style.marginLeft=(pl>16?16-pl:0)+"px";host.style.marginRight=(pr>16?16-pr:0)+"px";host.style.paddingLeft="0";host.style.paddingRight="0"}else{host.style.marginLeft="";host.style.marginRight=""}}
+ var dk=sh.querySelector(".shd-dk"),wm=sh.querySelector(".shd-wm");if(!dk||!wm)return;wm.style.fontSize="";
+ var fs=parseFloat(getComputedStyle(wm).fontSize),n=0;while(dk.scrollWidth>dk.clientWidth+1&&fs>11&&n<12){fs-=1;n++;wm.style.setProperty("font-size",fs+"px","important")}}
+function run(){if(!document.body)return;try{header()}catch(e){}fixCss();try{fit()}catch(e){}fixImgs();fixLinks();if(document.querySelector(".shd"))loc()}
 /* bloco separado do artigo: repassa o script para o iframe do artigo */
 var txt=document.body?document.body.textContent.replace(/\s+/g,""):"";
 if(window.parent!==window&&SRC&&txt.length<40&&!document.querySelector("img,header,main")){
@@ -109,6 +115,6 @@ if(window.parent!==window&&SRC&&txt.length<40&&!document.querySelector("img,head
  return}
 document.documentElement.setAttribute("data-ssfix","1");
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){var n=fixUrl(t.getAttribute("src"));if(n&&t.src!==n)t.src=n}},true);
-run();if(document.readyState!=="complete")window.addEventListener("load",run);
+run();if(document.readyState!=="complete")window.addEventListener("load",run);window.addEventListener("resize",function(){try{fit()}catch(e){}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){try{fit()}catch(e){}});
 var k=0,iv2=setInterval(function(){run();if(++k>10)clearInterval(iv2)},500);
 }();
