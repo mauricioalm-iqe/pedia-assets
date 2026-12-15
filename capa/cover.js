@@ -44,17 +44,18 @@ window.drawCover=function(x,A,D,t){
  var total=hBadge+20+hLoc+16+hTitle+(hK?26+hK:0);
  y=SY+(SH-total)/2;
  /* badge: selo do eixo + nome | árvore + sustainable.show */
- x.font='600 11px Poppins';var lab='EIXO',nm=D.eixo;x.font='700 22px Poppins';var nmw=x.measureText(nm).width;
+ var hasE=!!D.eixo;x.font='700 22px Poppins';var nm=D.eixo||'',nmw=hasE?x.measureText(nm).width:0;
  x.font='500 25px Ubuntu';var wm1=x.measureText('sustainable').width,wm2;x.font='500 17px Ubuntu';wm2=x.measureText('.show').width;
- var bw=12+48+12+Math.max(nmw,36)+18+1+18+44+10+wm1+wm2+20;
+ var bw=(hasE?12+48+12+Math.max(nmw,36)+18+1+18:16)+44+10+wm1+wm2+20;
  rr(x,SX,y,bw,hBadge,20);x.fillStyle='rgba(255,255,255,.10)';x.fill();x.lineWidth=1.2;
  var bg=x.createLinearGradient(SX,y,SX+bw,y);bg.addColorStop(0,'rgba(255,255,255,.08)');bg.addColorStop((Math.sin(ph)*.5+.5)*.8+.1,'rgba(246,215,154,.55)');bg.addColorStop(1,'rgba(255,255,255,.08)');x.strokeStyle=bg;x.stroke();
- var cx=SX+12+24,cy=y+hBadge/2;
+ var cx=SX+12+24,cy=y+hBadge/2,tx=SX+16;
+ if(hasE){
  x.save();x.beginPath();x.arc(cx,cy,24,0,TAU);x.closePath();x.fillStyle='#fff';x.fill();x.clip();if(A.seal)x.drawImage(A.seal,cx-24.5,cy-24.5,49,49);x.restore();
  x.beginPath();x.arc(cx,cy,25.5,0,TAU);x.strokeStyle=hexA(c.accent,.85);x.lineWidth=2;x.stroke();
- var tx=SX+12+48+12;x.fillStyle='rgba(246,215,154,.8)';x.font='600 10px Poppins';x.textBaseline='alphabetic';x.fillText('EIXO',tx,cy-6);
+ tx=SX+12+48+12;x.fillStyle='rgba(246,215,154,.8)';x.font='600 10px Poppins';x.textBaseline='alphabetic';x.fillText('EIXO',tx,cy-6);
  x.fillStyle='#fff';x.font='700 21px Poppins';x.fillText(nm,tx,cy+17);
- tx+=Math.max(nmw,36)+18;x.fillStyle='rgba(255,255,255,.28)';x.fillRect(tx,cy-18,1,36);tx+=18;
+ tx+=Math.max(nmw,36)+18;x.fillStyle='rgba(255,255,255,.28)';x.fillRect(tx,cy-18,1,36);tx+=18;}
  var th=46,tw=A.tree.width*th/A.tree.height;x.drawImage(A.tree,tx,cy-th/2,tw,th);tx+=tw+10;
  x.fillStyle='#fff';x.font='500 25px Ubuntu';x.fillText('sustainable',tx,cy+9);x.fillStyle='#f6d79a';x.font='500 17px Ubuntu';x.fillText('.show',tx+wm1,cy+9);
  y+=hBadge+20;

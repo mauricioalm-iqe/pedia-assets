@@ -5,7 +5,7 @@
 var W=1600,H=1200,FPS=30,SEC=8;
 var SEAL={turismo:'https://cdn.jsdelivr.net/gh/mauricioalm-iqe/pedia-assets@91a84fc/eixos/turismo.svg'};
 var TREE='https://ydcuyyjgsuoouznixlpr.supabase.co/storage/v1/object/public/company-logos/temp/1774030674866-etftt4q9g5d.png';
-function sealUrl(s){if(!s)return null;if(SEAL[s])return SEAL[s];if(s==='construcao'||s==='saude-bem-estar')return null;return 'https://wsrv.nl/?url=sustainable.show/eixos/'+s+'.webp'}
+function sealUrl(s){if(!s)return null;if(SEAL[s])return SEAL[s];if(s==='construcao'||s==='saude-bem-estar')return 'https://cdn.jsdelivr.net/gh/mauricioalm-iqe/pedia-assets@b51d5c9/eixos/'+s+'.svg';return 'https://wsrv.nl/?url=sustainable.show/eixos/'+s+'.webp'}
 var cache={};
 function img(u){if(!u)return Promise.resolve(null);if(cache[u])return cache[u];return cache[u]=new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){res(i)};i.onerror=function(){delete cache[u];res(null)};i.src=u})}
 var muxP=null;function mux(){return muxP||(muxP=import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/+esm'))}
