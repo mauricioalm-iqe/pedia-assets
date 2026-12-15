@@ -22,7 +22,7 @@ function slug(s){return(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCa
 var EX={"a-gua":"agua","lar-e-horta":"lar-horta","larhorta":"lar-horta","cuidadopet":"cuidado-pet","moda-beleza":"estilo-beleza","estilo-e-beleza":"estilo-beleza","construcao-civil":"construcao","saude-e-bem-estar":"saude-bem-estar","eixo-acessibilidade":"acessibilidade"};
 var NOME={"agua":"Água","ar":"Ar","alimento":"Alimento","energia":"Energia","reciclagem":"Reciclagem","lar-horta":"Lar & Horta","mobilidade":"Mobilidade","ecocidade":"Ecocidade","turismo":"Turismo","esporte":"Esporte","acessibilidade":"Acessibilidade","cuidado-pet":"CuidadoPET","construcao":"Construção","estilo-beleza":"Estilo & Beleza","saude-bem-estar":"Saúde & Bem-estar"};
 function eslug(s){var k=slug(String(s).replace(/^eixo\s+/i,""));return EX[k]||k}
-var ICON={urbano:"🏙️",residencial:"🏡",rural:"🌾",industrial:"🏭",comercial:"🏢",publico:"🏛️","publico-regulatorio":"🏛️",condominial:"🏢",condominio:"🏢",hoteleiro:"🏨",hospitalar:"🏥",empresarial:"💼",gastronomico:"🍽️",mineracao:"⛏️",individual:"🧑",cidadao:"👤","gestor-publico":"🏛️",empreendedor:"💼",empresario:"💼","produtor-rural":"🧑‍🌾",produtor:"🧑‍🌾",tecnico:"🔧",pesquisador:"🔬",consumidor:"🛒",familia:"👪",integrador:"📐",instalador:"🔧",sindico:"🏢",cooperativa:"🤝",investidor:"📈",estudante:"🎓"};
+var ICON={urbano:"🏙️",residencial:"🏡",rural:"🌾",industrial:"🏭",comercial:"🏢",publico:"🏛️","publico-regulatorio":"🏛️",condominial:"🏢",condominio:"🏢",hoteleiro:"🏨",hospitalar:"🏥",empresarial:"💼",gastronomico:"🍽️",mineracao:"⛏️",individual:"🧑",cidadao:"👤","gestor-publico":"🏛️",empreendedor:"💼",empresario:"💼","produtor-rural":"🧑‍🌾",produtor:"🧑‍🌾",tecnico:"🔧",pesquisador:"🔬",consumidor:"🛒",familia:"👪",integrador:"📐",instalador:"🔧",sindico:"🏢",cooperativa:"🤝",agroindustria:"🏭",agronegocio:"🚜","produtor-tecnico":"🧑‍🌾",investidor:"📈",estudante:"🎓"};
 var EMO=/^(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*|[☀-➿]️?)\s*/u;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fixUrl(u){if(!u)return null;
@@ -97,7 +97,10 @@ function header(){
  setTimeout(loc,300)}
 function loc(){var sh=document.querySelector(".shd");if(!sh||sh.querySelector("[data-ssloc]"))return;
  var s=document.createElement("script");s.src=SSLOC;s.setAttribute("data-l",LOC);document.body.appendChild(s)}
-function run(){if(!document.body)return;try{header()}catch(e){}fixImgs();fixLinks();if(document.querySelector(".shd"))loc()}
+/* a Pedia força quebra de palavra em tudo: sem isto a caixa encolhe e o ".show" vaza pela borda */
+var FIX=".shd,.shd *{word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important}.shd-ex,.shd-lk,.shd-wm,.shd-ex b{flex:none}@media(min-width:761px){.shd-dk{flex:none;max-width:none}}";
+function fixCss(){if(document.querySelector(".shd")&&!document.getElementById("ssfix-fix")){var x=document.createElement("style");x.id="ssfix-fix";x.textContent=FIX;document.head.appendChild(x)}}
+function run(){if(!document.body)return;try{header()}catch(e){}fixCss();fixImgs();fixLinks();if(document.querySelector(".shd"))loc()}
 /* bloco separado do artigo: repassa o script para o iframe do artigo */
 var txt=document.body?document.body.textContent.replace(/\s+/g,""):"";
 if(window.parent!==window&&SRC&&txt.length<40&&!document.querySelector("img,header,main")){
