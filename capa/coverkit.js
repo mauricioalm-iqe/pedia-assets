@@ -9,8 +9,8 @@ function sealUrl(s){if(!s)return null;if(SEAL[s])return SEAL[s];if(s==='construc
 var cache={};
 function img(u){if(!u)return Promise.resolve(null);if(cache[u])return cache[u];return cache[u]=new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){res(i)};i.onerror=function(){delete cache[u];res(null)};i.src=u})}
 var muxP=null;function mux(){return muxP||(muxP=import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/+esm'))}
-var fontsP=null;function fonts(){if(fontsP)return fontsP;if(!document.getElementById('ck-font')){var l=document.createElement('link');l.id='ck-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Ubuntu:wght@500&display=swap';document.head.appendChild(l)}
- return fontsP=Promise.resolve().then(function(){return Promise.all(['800 40px Poppins','700 20px Poppins','600 20px Poppins','500 20px Poppins','500 20px Ubuntu'].map(function(f){return document.fonts.load(f)}))})}
+var fontsP=null;function fonts(){if(fontsP)return fontsP;
+ return fontsP=new Promise(function(res){var l=document.getElementById('ck-font');if(!l){l=document.createElement('link');l.id='ck-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Ubuntu:wght@500&display=swap';l.onload=res;l.onerror=res;document.head.appendChild(l)}else res()}).then(async function(){var F=['800 40px Poppins','700 20px Poppins','600 20px Poppins','500 20px Poppins','500 20px Ubuntu'];for(var k=0;k<20;k++){await Promise.all(F.map(function(f){return document.fonts.load(f,'Aá')}));if(F.every(function(f){return document.fonts.check(f,'Aá')}))return;await new Promise(function(r){setTimeout(r,250)})}})}
 async function make(D){
  await fonts();
  var A={photo:await img(D.photo),seal:await img(sealUrl(D.eixoSlug)),tree:await img(TREE)};
